@@ -1,0 +1,66 @@
+# The only public service. Sends each path to the right private service.
+{
+	admin off
+	auto_https off
+}
+
+# Railway's edge ends HTTPS and forwards from private addresses, so keep the
+# visitor IP and https it reports.
+(edge) {
+	trusted_proxies private_ranges 100.64.0.0/10
+}
+
+# Uploaded files share the app's address, so never let them run scripts.
+(stored_file_headers) {
+	header {
+		Content-Security-Policy "script-src 'none'; object-src 'none'"
+		X-Content-Type-Options nosniff
+		defer
+	}
+}
+
+:{$PORT:8080} {
+	# Answers without the app, so the gateway is healthy during first setup.
+	handle /gateway-health {
+		respond "ok" 200
+	}
+
+	# Live inbox updates: /ws/rt/... goes to realtime /rt/...
+	handle_path /ws/* {
+		reverse_proxy {$REALTIME_UPSTREAM} {
+			import edge
+		}
+	}
+
+	# Public media only. Private files are reached by the signed links below.
+	@media {
+		method GET HEAD
+		path /storage/public/*
+	}
+	handle @media {
+		uri replace /storage/ /{$S3_BUCKET:chatbotx}/ 1
+		import stored_file_headers
+		reverse_proxy {$STORAGE_UPSTREAM} {
+			import edge
+		}
+	}
+	handle /storage/* {
+		respond 404
+	}
+
+	# Signed uploads and downloads. The Host header must stay unchanged,
+	# because it is part of the signature.
+	@bucket path /{$S3_BUCKET:chatbotx} /{$S3_BUCKET:chatbotx}/*
+	handle @bucket {
+		import stored_file_headers
+		reverse_proxy {$STORAGE_UPSTREAM} {
+			import edge
+		}
+	}
+
+	handle {
+		reverse_proxy {$BUILDER_UPSTREAM} {
+			import edge
+		}
+	}
+}
