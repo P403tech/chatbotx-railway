@@ -10,7 +10,7 @@ It also changes two unsafe defaults: there is no demo login with a published pas
 
 **To sign in**
 1. Enter your email in `PLATFORM_ADMIN_EMAIL` and deploy.
-2. Wait for the **builder** service to show as active. The first start sets up the database.
+2. Wait for the **builder** service to show as active. The first start sets up the database. This can take 15 minutes or more, because the database image is large.
 3. Open the **gateway** address. Sign in with your email and the `INITIAL_ADMIN_PASSWORD` value from the **builder** variables.
 4. Change your password in the app.
 
