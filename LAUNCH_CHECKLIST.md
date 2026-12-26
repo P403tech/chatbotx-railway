@@ -8,6 +8,7 @@
 - [ ] An uploaded image shows, and a changed signed link is refused
 - [ ] A website chat message appears in the inbox without refreshing
 - [ ] A flow with a script step runs
+- [ ] The dashboard counts active contacts, and the worker log has no `unknown command 'BF.` lines
 - [ ] After redeploying everything, data and login still work
 - [ ] Memory and cost read from the Usage page after 24 hours
 - [ ] A second deployment from the template itself works with no manual fixes

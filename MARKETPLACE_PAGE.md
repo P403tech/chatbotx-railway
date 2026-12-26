@@ -41,6 +41,7 @@ It also changes two unsafe defaults: there is no demo login with a published pas
 - Uploaded files are stored on a Railway volume. Files under `public/` can be read by anyone with the link; other files need a signed link.
 - WhatsApp voice calls inside the app need a separate TURN server, which is not included.
 - Scripts written inside flows run in a separate service. Railway has no way to cut that service off from the project's private network, so only let people you trust edit flows.
+- Known ChatbotX 2.3.0 bugs: pictures sent by website chat visitors do not arrive, and website chat contacts are missing from the New Contacts count.
 - Paid Enterprise features are not included. They need a licence from ChatbotX.
 - Back up the **postgres** and **storage** volumes, and never change `ENCRYPTION_KEY`.
 

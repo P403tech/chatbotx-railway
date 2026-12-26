@@ -116,8 +116,9 @@ REDIS_PASSWORD=${{secret(32)}}
 ```
 Start command:
 ```
-/bin/sh -c 'exec redis-server --bind "* -::*" --requirepass "$REDIS_PASSWORD" --appendonly yes --dir /data'
+/bin/sh -c 'export SKIP_DROP_PRIVS=1; exec docker-entrypoint.sh redis-server --bind "* -::*" --requirepass "$REDIS_PASSWORD" --appendonly yes --dir /data'
 ```
+Keep `docker-entrypoint.sh`: it loads the Bloom filter module. Without it, active contacts are never counted.
 
 ## 8. storage
 Image: `rustfs/rustfs:1.0.0-beta.8`. Volume: `/data`. Start command: leave empty first.
