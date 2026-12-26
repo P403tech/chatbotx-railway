@@ -30,7 +30,7 @@ const withDb = async (fn) => {
 }
 
 const retry = async (label, fn) => {
-  const deadline = Date.now() + 5 * 60_000
+  const deadline = Date.now() + 14 * 60_000
   for (;;) {
     try {
       return await fn()

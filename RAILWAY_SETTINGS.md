@@ -15,7 +15,7 @@ STORAGE_UPSTREAM=${{storage.RAILWAY_PRIVATE_DOMAIN}}:9000
 ```
 
 ## 2. builder
-Source: this repo, root directory `/builder`. Healthcheck path: `/api/health`, timeout 900 seconds.
+Source: this repo, root directory `/builder`. Healthcheck path: `/api/health`. The timeout variable below gives the database image time to download on the first install.
 
 ```
 PLATFORM_ADMIN_EMAIL=            <- the customer fills this in (required)
@@ -23,6 +23,7 @@ INITIAL_ADMIN_PASSWORD=${{secret(24)}}
 SMTP_SERVER=                     <- optional, smtps://user:password@host:465
 SMTP_FROM=no-reply@example.com   <- change together with SMTP_SERVER
 AUTH_DISABLE_SIGNUP=true
+RAILWAY_HEALTHCHECK_TIMEOUT_SEC=900
 NEXT_PUBLIC_EDITION=community
 HOSTNAME=::
 PORT=3000
